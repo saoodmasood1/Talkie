@@ -1,64 +1,76 @@
-"""
-README - Talkie Project Setup
+# 🎙️ Talkie - Hand Gesture Recognition
 
-Talkie is a Sign-to-Speech (S2S) Pipeline using MediaPipe and Machine Learning.
+Simple, focused application to train and recognize hand gestures for English alphabet (A-Z) and digits (0-9).
 
-PROJECT STRUCTURE:
-- src/collect_data.py - Collects hand landmark data from webcam
-- src/train_model.py - Trains RandomForest classifier on collected data
-- src/talkie_main.py - Real-time sign recognition with TTS output
-- main.py - Main menu interface
-- data/landmarks.csv - Training data storage
-- models/talkie_model.p - Trained model (pickle file)
+## Quick Start
 
-DEPENDENCIES:
-- opencv-python: Computer vision
-- mediapipe: Hand landmark detection
-- scikit-learn: Machine learning classifier
-- pandas: Data processing
-- pyttsx3: Text-to-speech
-- numpy: Numerical computations
+```bash
+# Install dependencies (first time only)
+pip install -r requirements.txt
 
-QUICK START:
+# Launch the app
+python main.py
+```
 
-1. Start the application:
-   python main.py
+## How to Use
 
-2. Follow the menu:
-   - Option 1: Collect hand gesture data (webcam required)
-   - Option 2: Train the AI model
-   - Option 3: Run real-time sign recognition
+### 1. **Train Model** 
+   - Shows **one letter at a time** (A-Z, 0-9)
+   - Show your hand gesture for each letter to the camera
+   - Collect **20 samples per character** for good accuracy
+   - Estimated time: 15-20 minutes
 
-DATA COLLECTION:
-- Present your hand to the webcam
-- Keep gestures consistent
-- Collect ~100 samples per sign/word
-- Data is stored in data/landmarks.csv
+**Training Steps:**
+1. Click "Start Collection"
+2. Show your hand gesture clearly to the camera
+3. Samples auto-collect (red dot shows collected samples)
+4. Click "Next Character" when done
+5. Repeat for all 36 characters (A-Z + 0-9)
+6. Click "▶ Train Model" button to build the AI model
+7. Model accuracy will be displayed
 
-TRAINING:
-- Requires collected data with at least 2 different gestures
-- Uses RandomForest Classifier (100 trees)
-- Trains on 80%, validates on 20% of data
-- Accuracy is displayed after training
+### 2. **Start Talkie** (Recognition)
+   - Use the **trained model** to recognize gestures
+   - **Green pointer** follows your index finger
+   - **Big letter display** shows detected character
+   - **Build words** by pressing SPACE to add letter, ENTER for space
+   - **Speak button** reads your word aloud
 
-INFERENCE:
-- Real-time webcam feed
-- Buffer of 10 frames for stability
-- Only speaks when gesture is held consistently
-- Press 'q' to exit
+**Recognition Controls:**
+- **▶ Add Letter**: Record current gesture as a letter
+- **␣ Add Space**: Add space between words
+- **⌫ Delete**: Remove last character
+- **🗑 Clear All**: Clear entire word
+- **🔊 Speak**: Read word aloud
 
-TROUBLESHOOTING:
+## Files Structure
 
-Issue: "hand_landmarker.task not found"
-Solution: This is a known issue with the current MediaPipe version.
-         The code will fallback to available hand detection methods.
+```
+Talkie/
+├── main.py                 # Main launcher with 2 buttons
+├── train_gui.py           # Training interface
+├── recognize_gui.py       # Recognition interface
+├── train_model.py         # Model trainer
+├── requirements.txt       # Python dependencies
+├── data/
+│   └── landmarks.csv      # Training data (auto-generated)
+└── models/
+    └── talkie_model.p     # Trained model (auto-generated)
+```
 
-Issue: No webcam detected
-Solution: Ensure your webcam is connected and no other app is using it.
+## Tips for Best Results
 
-Issue: Poor detection accuracy  
-Solution: Ensure good lighting and clear hand gestures in frame.
+1. **Good Lighting**: Ensure well-lit environment
+2. **Clear Gestures**: Make distinct hand shapes for each letter
+3. **Consistency**: Train gestures from same distance and angle
+4. **Samples**: Collect all 20 samples for better accuracy
+5. **Webcam**: Ensure camera is working properly
 
-Issue: TTS not speaking
-Solution: Check Windows sound settings and ensure speakers are enabled.
-"""
+## System Requirements
+
+- Python 3.7+
+- Webcam
+- 100MB disk space (for model and data)
+- Internet (first install only, for dependencies)
+
+

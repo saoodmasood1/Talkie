@@ -1,0 +1,11 @@
+{
+  "talkie_model_rf": {
+    "filename": "talkie_model_rf_20260204_012310.p",
+    "filepath": "models\\talkie_model_rf_20260204_012310.p",
+    "timestamp": "2026-02-04T01:23:10.487458",
+    "accuracy": 1.0,
+    "gestures": 5,
+    "type": "RF",
+    "size_mb": 0.1855459213256836
+  }
+}
